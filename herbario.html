@@ -1,0 +1,1021 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Herbário Digital (Símbolos)</title>
+  <style>
+    :root{
+      --bg:#0b0f0d;
+      --panel:#101814;
+      --panel2:#0e1512;
+      --text:#e8f0ea;
+      --muted:#a9b8b0;
+      --accent:#7ed957;
+      --accent2:#4dd6ff;
+      --danger:#ff5c7a;
+      --border:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:16px;
+      --radius2:22px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans", "Helvetica Neue", sans-serif;
+      background: radial-gradient(1200px 800px at 20% 0%, rgba(126,217,87,.12), transparent 55%),
+                  radial-gradient(900px 600px at 80% 10%, rgba(77,214,255,.10), transparent 55%),
+                  linear-gradient(180deg, #070a08, var(--bg));
+      color:var(--text);
+    }
+
+    header{
+      position:sticky; top:0; z-index:10;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(180deg, rgba(7,10,8,.92), rgba(7,10,8,.65));
+      border-bottom:1px solid var(--border);
+    }
+
+    .wrap{max-width:1180px; margin:0 auto; padding:18px 16px;}
+    .top{
+      display:flex; gap:14px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .brand{display:flex; align-items:center; gap:12px;}
+    .logo{
+      width:44px; height:44px; border-radius:14px;
+      background:
+        radial-gradient(14px 14px at 30% 30%, rgba(126,217,87,.9), transparent 60%),
+        radial-gradient(18px 18px at 70% 60%, rgba(77,214,255,.75), transparent 65%),
+        linear-gradient(145deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      border:1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    h1{font-size:18px; margin:0; letter-spacing:.3px}
+    .sub{font-size:12px; color:var(--muted); margin-top:2px}
+
+    .controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+    .input, select{
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      outline:none;
+      min-width:220px;
+    }
+    select{min-width:180px}
+
+    .btn{
+      border:1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04));
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      cursor:pointer;
+      transition: transform .06s ease, border-color .2s ease, background .2s ease;
+      display:inline-flex; align-items:center; gap:8px;
+      user-select:none;
+    }
+    .btn:hover{border-color: rgba(255,255,255,.22)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{
+      border-color: rgba(126,217,87,.35);
+      background: linear-gradient(180deg, rgba(126,217,87,.18), rgba(255,255,255,.03));
+    }
+    .btn.danger{
+      border-color: rgba(255,92,122,.35);
+      background: linear-gradient(180deg, rgba(255,92,122,.16), rgba(255,255,255,.03));
+    }
+
+    main .wrap{padding-top:18px; padding-bottom:70px;}
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:14px;
+    }
+
+    .card{
+      grid-column: span 6;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid var(--border);
+      border-radius: var(--radius2);
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      position:relative;
+    }
+
+    .card.list{grid-column: span 12}
+    @media (max-width: 920px){
+      .card{grid-column: span 12}
+      .input{min-width: 180px}
+    }
+
+    .cardHead{
+      display:flex;
+      gap:14px;
+      padding:14px;
+      background: linear-gradient(180deg, rgba(0,0,0,.15), transparent);
+      align-items:flex-start;
+    }
+
+    /* ====== Símbolo ====== */
+    .symbol{
+      width:116px; height:116px;
+      border-radius: 18px;
+      border:1px solid var(--border);
+      background:
+        radial-gradient(60px 60px at 30% 30%, rgba(126,217,87,.18), transparent 60%),
+        radial-gradient(70px 70px at 75% 65%, rgba(77,214,255,.14), transparent 60%),
+        rgba(255,255,255,.04);
+      flex:0 0 auto;
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+    .symbol svg{width:62px; height:62px; opacity:.95}
+    .symbol .badge{
+      position:absolute;
+      right:10px; bottom:10px;
+      font-size:11px;
+      padding:3px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.25);
+      color: var(--muted);
+    }
+
+    .meta{flex:1; min-width:0;}
+    .titleRow{display:flex; align-items:flex-start; justify-content:space-between; gap:10px;}
+    .plantName{
+      font-size:16px; font-weight:700; margin:0 0 4px 0;
+      overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    }
+    .sci{
+      font-size:13px; color:rgba(126,217,87,.95);
+      font-style: italic;
+      margin:0 0 8px 0;
+      overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+    }
+    .mini{display:flex; gap:8px; flex-wrap:wrap; color:var(--muted); font-size:12px;}
+    .pill{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      padding:4px 8px;
+      border-radius: 999px;
+    }
+    .pill.tag{border-color: rgba(77,214,255,.28)}
+    .pill.family{border-color: rgba(255,255,255,.18)}
+    .pill.part{border-color: rgba(126,217,87,.28)}
+    .pill.cat{border-color: rgba(126,217,87,.22)}
+
+    .actions{display:flex; gap:8px; align-items:center;}
+    .iconBtn{
+      width:36px; height:36px;
+      border-radius: 12px;
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      cursor:pointer;
+    }
+    .iconBtn:hover{border-color: rgba(255,255,255,.22)}
+    .iconBtn.danger:hover{border-color: rgba(255,92,122,.45)}
+    .iconBtn svg{width:18px; height:18px}
+
+    .cardBody{
+      padding: 0 14px 14px 14px;
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap:12px;
+    }
+    .field{
+      grid-column: span 6;
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(0,0,0,.18);
+      padding:10px 10px 8px 10px;
+    }
+    .field.full{grid-column: span 12}
+    .label{
+      font-size:11px;
+      color:var(--muted);
+      margin:0 0 6px 0;
+      letter-spacing:.2px;
+      text-transform:uppercase;
+    }
+    .value{
+      margin:0;
+      font-size:13px;
+      color: rgba(232,240,234,.95);
+      white-space:pre-wrap;
+      line-height:1.35;
+    }
+
+    .empty{
+      margin-top:18px;
+      border:1px dashed rgba(255,255,255,.18);
+      background: rgba(255,255,255,.03);
+      border-radius: var(--radius2);
+      padding:18px;
+      color: var(--muted);
+    }
+
+    dialog{
+      border:1px solid var(--border);
+      border-radius: 22px;
+      background: linear-gradient(180deg, rgba(16,24,20,.98), rgba(12,18,15,.98));
+      color: var(--text);
+      box-shadow: var(--shadow);
+      width:min(860px, calc(100% - 20px));
+    }
+    dialog::backdrop{background: rgba(0,0,0,.62); backdrop-filter: blur(4px);}
+    .modalHead{display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 14px 0 14px;}
+    .modalTitle{margin:0; font-size:16px}
+    .modalBody{padding:14px}
+    .formGrid{display:grid; grid-template-columns: repeat(12, 1fr); gap:12px;}
+    .formGrid .input, .formGrid textarea, .formGrid select{width:100%; min-width:0;}
+    textarea{
+      background:rgba(255,255,255,.06);
+      border:1px solid var(--border);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:14px;
+      outline:none;
+      min-height: 90px;
+      resize: vertical;
+    }
+    .span6{grid-column: span 6}
+    .span12{grid-column: span 12}
+    .hint{font-size:12px; color:var(--muted); margin-top:6px}
+
+    .iconPicker{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap:10px;
+      padding:10px;
+      border-radius: 18px;
+      border:1px solid var(--border);
+      background: rgba(0,0,0,.16);
+    }
+    @media (max-width: 700px){
+      .iconPicker{grid-template-columns: repeat(2, minmax(0,1fr))}
+    }
+    .iconOption{
+      display:flex; align-items:center; gap:10px;
+      padding:10px;
+      border-radius: 16px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      cursor:pointer;
+      user-select:none;
+    }
+    .iconOption:hover{border-color: rgba(255,255,255,.20)}
+    .iconOption.selected{
+      border-color: rgba(126,217,87,.42);
+      background: rgba(126,217,87,.10);
+    }
+    .iconOption svg{width:28px; height:28px; opacity:.95}
+    .iconOption .txt{display:flex; flex-direction:column; gap:2px}
+    .iconOption .txt strong{font-size:13px}
+    .iconOption .txt span{font-size:12px; color: var(--muted)}
+
+    footer{
+      position:fixed; left:0; right:0; bottom:0;
+      background: linear-gradient(180deg, rgba(7,10,8,.0), rgba(7,10,8,.85));
+      border-top:1px solid var(--border);
+      padding:10px 16px;
+    }
+    .footWrap{
+      max-width:1180px; margin:0 auto;
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      color: var(--muted);
+      font-size:12px;
+    }
+    kbd{
+      border:1px solid var(--border);
+      background: rgba(255,255,255,.06);
+      border-radius: 8px;
+      padding:2px 6px;
+      font-size:11px;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Herbário Digital</h1>
+          <div class="sub">Sem fotos: cada planta usa um símbolo por categoria</div>
+        </div>
+      </div>
+
+      <div class="controls">
+        <input id="q" class="input" placeholder="Buscar por nome, utilidade, tag..." autocomplete="off" />
+        <select id="catFilter">
+          <option value="">Todas as categorias</option>
+        </select>
+        <select id="tagFilter">
+          <option value="">Todas as tags</option>
+        </select>
+        <button id="toggleView" class="btn" title="Alternar visualização (G)">
+          <span>Grade</span>
+        </button>
+        <button id="addBtn" class="btn primary" title="Adicionar planta (N)">
+          <span>+ Nova</span>
+        </button>
+        <button id="resetBtn" class="btn danger" title="Resetar catálogo">
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div id="list" class="grid" aria-live="polite"></div>
+    <div id="empty" class="empty" hidden>
+      Nada encontrado. Tente outra busca ou adicione uma nova planta.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="footWrap">
+    <div>
+      Atalhos: <kbd>N</kbd> nova • <kbd>/</kbd> buscar • <kbd>G</kbd> grade/lista
+    </div>
+    <div>
+      Salvo no navegador (localStorage).
+    </div>
+  </div>
+</footer>
+
+<!-- Modal: adicionar/editar -->
+<dialog id="modal">
+  <div class="modalHead">
+    <h2 class="modalTitle" id="modalTitle">Nova planta</h2>
+    <button class="iconBtn" id="closeModal" title="Fechar" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M18 6 6 18M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+  <div class="modalBody">
+    <form id="form" method="dialog">
+      <div class="formGrid">
+        <div class="span6">
+          <label class="label" for="f_name">Nome (popular)</label>
+          <input id="f_name" class="input" required placeholder="Ex.: Alecrim" />
+        </div>
+
+        <div class="span6">
+          <label class="label" for="f_sci">Nome científico</label>
+          <input id="f_sci" class="input" placeholder="Ex.: Salvia rosmarinus" />
+        </div>
+
+        <div class="span6">
+          <label class="label" for="f_family">Família</label>
+          <input id="f_family" class="input" placeholder="Ex.: Lamiaceae" />
+        </div>
+
+        <div class="span6">
+          <label class="label" for="f_category">Categoria (símbolo)</label>
+          <select id="f_category"></select>
+          <div class="hint">Isso define o símbolo padrão exibido no card.</div>
+        </div>
+
+        <div class="span12">
+          <label class="label">Escolher símbolo</label>
+          <div id="iconPicker" class="iconPicker"></div>
+          <div class="hint">Você pode trocar o símbolo dentro da categoria (ex.: flor/rosa).</div>
+        </div>
+
+        <div class="span6">
+          <label class="label" for="f_part">Parte usada</label>
+          <input id="f_part" class="input" placeholder="Ex.: folhas, flores, casca..." />
+        </div>
+
+        <div class="span6">
+          <label class="label" for="f_habitat">Habitat / ocorrência</label>
+          <input id="f_habitat" class="input" placeholder="Ex.: quintais, mata ciliar..." />
+        </div>
+
+        <div class="span6">
+          <label class="label" for="f_season">Época</label>
+          <input id="f_season" class="input" placeholder="Ex.: primavera/verão" />
+        </div>
+
+        <div class="span6">
+          <label class="label" for="f_tags">Tags (vírgula)</label>
+          <input id="f_tags" class="input" placeholder="Ex.: digestivo, calmante, chá" />
+        </div>
+
+        <div class="span12">
+          <label class="label" for="f_uses">Utilidades / indicações</label>
+          <textarea id="f_uses" placeholder="Para que serve? (use lista/linhas)"></textarea>
+        </div>
+
+        <div class="span12">
+          <label class="label" for="f_prep">Preparo / como usar</label>
+          <textarea id="f_prep" placeholder="Ex.: infusão 5–10 min; compressa..."></textarea>
+        </div>
+
+        <div class="span12">
+          <label class="label" for="f_notes">Notas</label>
+          <textarea id="f_notes" placeholder="Contraindicações, observações..."></textarea>
+        </div>
+
+        <div class="span12">
+          <label class="label" for="f_sources">Fontes</label>
+          <textarea id="f_sources" placeholder="Links/referências"></textarea>
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:10px; margin-top:14px;">
+        <button type="button" id="cancel" class="btn">Cancelar</button>
+        <button type="submit" class="btn primary">Salvar</button>
+      </div>
+    </form>
+  </div>
+</dialog>
+
+<script>
+  const STORAGE_KEY = "herbario_symbols_v1";
+  const VIEW_KEY = "herbario_view_v1";
+
+  // ========= ÍCONES (SVG inline) =========
+  // Você pode adicionar mais aqui: basta criar { key, name, cat, svg }.
+  const ICONS = [
+    // Frutífera
+    { key:"fruit_tree", name:"Árvore frutífera", cat:"Frutífera", svg: svgFruitTree() },
+    { key:"fruit", name:"Fruto", cat:"Frutífera", svg: svgFruit() },
+
+    // Ervas (medicinais/culinárias)
+    { key:"herb_leaf", name:"Folha (erva)", cat:"Ervas", svg: svgLeaf() },
+    { key:"mortar", name:"Pilão", cat:"Ervas", svg: svgMortar() },
+
+    // Ornamentais
+    { key:"ornamental", name:"Ornamental", cat:"Ornamentais", svg: svgOrnamental() },
+    { key:"bonsai", name:"Bonsai", cat:"Ornamentais", svg: svgBonsai() },
+
+    // Flores / Rosas
+    { key:"flower", name:"Flor", cat:"Flores/Rosas", svg: svgFlower() },
+    { key:"rose", name:"Rosa", cat:"Flores/Rosas", svg: svgRose() },
+
+    // Extras (se quiser usar)
+    { key:"cactus", name:"Cacto/Suculenta", cat:"Ornamentais", svg: svgCactus() },
+    { key:"seedling", name:"Muda", cat:"Ervas", svg: svgSeedling() },
+  ];
+
+  // Categorias padrão e ícone padrão por categoria
+  const CATEGORY_DEFAULT_ICON = {
+    "Frutífera": "fruit_tree",
+    "Ervas": "herb_leaf",
+    "Ornamentais": "ornamental",
+    "Flores/Rosas": "flower",
+  };
+
+  const CATEGORIES = Object.keys(CATEGORY_DEFAULT_ICON);
+
+  // ========= Seed =========
+  const seed = [
+    {
+      id: crypto.randomUUID(),
+      name: "Exemplo: Alecrim",
+      sci: "Salvia rosmarinus",
+      family: "Lamiaceae",
+      category: "Ervas",
+      iconKey: "herb_leaf",
+      part: "folhas",
+      habitat: "vaso / canteiro",
+      season: "ano todo",
+      tags: ["chá", "aromática", "tradicional"],
+      uses: "• Digestivo\n• Aromático\n• Auxilia em resfriados (uso tradicional)",
+      prep: "Infusão: 1 colher (chá) para 200 ml.\nAguardar 5–10 min.",
+      notes: "Evite exageros. Se gestante/condições específicas, consulte profissional.",
+      sources: "Anotações pessoais"
+    },
+    {
+      id: crypto.randomUUID(),
+      name: "Exemplo: Roseira",
+      sci: "Rosa spp.",
+      family: "Rosaceae",
+      category: "Flores/Rosas",
+      iconKey: "rose",
+      part: "pétalas",
+      habitat: "jardim",
+      season: "primavera",
+      tags: ["ornamental", "perfume"],
+      uses: "• Ornamentação\n• Aroma",
+      prep: "Chá leve com pétalas (uso tradicional).",
+      notes: "",
+      sources: ""
+    }
+  ];
+
+  // ========= Estado =========
+  let items = loadItems();
+  let currentEditId = null;
+  let viewMode = loadViewMode(); // grid|list
+  let selectedIconKey = null;
+
+  // ========= Elementos =========
+  const listEl = document.getElementById("list");
+  const emptyEl = document.getElementById("empty");
+  const qEl = document.getElementById("q");
+  const tagFilterEl = document.getElementById("tagFilter");
+  const catFilterEl = document.getElementById("catFilter");
+  const toggleViewBtn = document.getElementById("toggleView");
+  const addBtn = document.getElementById("addBtn");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const modal = document.getElementById("modal");
+  const modalTitle = document.getElementById("modalTitle");
+  const closeModalBtn = document.getElementById("closeModal");
+  const cancelBtn = document.getElementById("cancel");
+  const form = document.getElementById("form");
+
+  const f = {
+    name: document.getElementById("f_name"),
+    sci: document.getElementById("f_sci"),
+    family: document.getElementById("f_family"),
+    category: document.getElementById("f_category"),
+    part: document.getElementById("f_part"),
+    habitat: document.getElementById("f_habitat"),
+    season: document.getElementById("f_season"),
+    tags: document.getElementById("f_tags"),
+    uses: document.getElementById("f_uses"),
+    prep: document.getElementById("f_prep"),
+    notes: document.getElementById("f_notes"),
+    sources: document.getElementById("f_sources"),
+  };
+
+  const iconPicker = document.getElementById("iconPicker");
+
+  // ========= Init =========
+  applyViewMode();
+  buildCategorySelects();
+  rebuildFilters();
+  render();
+
+  // ========= Eventos =========
+  qEl.addEventListener("input", render);
+  tagFilterEl.addEventListener("change", render);
+  catFilterEl.addEventListener("change", render);
+
+  toggleViewBtn.addEventListener("click", () => {
+    viewMode = (viewMode === "grid") ? "list" : "grid";
+    saveViewMode(viewMode);
+    applyViewMode();
+    render();
+  });
+
+  addBtn.addEventListener("click", () => openModalForNew());
+
+  resetBtn.addEventListener("click", () => {
+    const ok = confirm("Resetar o catálogo? Isso apaga tudo salvo neste navegador.");
+    if (!ok) return;
+    localStorage.removeItem(STORAGE_KEY);
+    items = [...seed];
+    saveItems();
+    rebuildFilters();
+    render();
+  });
+
+  closeModalBtn.addEventListener("click", () => modal.close());
+  cancelBtn.addEventListener("click", () => modal.close());
+
+  f.category.addEventListener("change", () => {
+    // ao trocar categoria, mostra opções daquela categoria e seleciona padrão
+    const cat = f.category.value;
+    const defKey = CATEGORY_DEFAULT_ICON[cat] || ICONS.find(i=>i.cat===cat)?.key || ICONS[0].key;
+    selectedIconKey = defKey;
+    buildIconPicker(cat, selectedIconKey);
+  });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = readForm();
+    if (!data.name.trim()) return;
+
+    if (currentEditId) {
+      items = items.map(it => it.id === currentEditId ? { ...it, ...data } : it);
+    } else {
+      items = [{ id: crypto.randomUUID(), ...data }, ...items];
+    }
+
+    saveItems();
+    rebuildFilters();
+    modal.close();
+    render();
+  });
+
+  // Atalhos
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "/" && document.activeElement !== qEl) {
+      e.preventDefault();
+      qEl.focus();
+    }
+    if (e.key.toLowerCase() === "n") openModalForNew();
+    if (e.key.toLowerCase() === "g") {
+      viewMode = (viewMode === "grid") ? "list" : "grid";
+      saveViewMode(viewMode);
+      applyViewMode();
+      render();
+    }
+    if (e.key === "Escape" && modal.open) modal.close();
+  });
+
+  // ========= Render =========
+  function render(){
+    const query = qEl.value.trim().toLowerCase();
+    const tag = tagFilterEl.value.trim().toLowerCase();
+    const cat = catFilterEl.value.trim().toLowerCase();
+
+    const filtered = items.filter(it => {
+      const hay = [
+        it.name, it.sci, it.family, it.category, it.part, it.habitat, it.season,
+        it.uses, it.prep, it.notes, it.sources,
+        ...(it.tags||[])
+      ].filter(Boolean).join(" ").toLowerCase();
+
+      const matchQ = !query || hay.includes(query);
+      const matchTag = !tag || (it.tags||[]).some(t => String(t).toLowerCase() === tag);
+      const matchCat = !cat || String(it.category||"").toLowerCase() === cat;
+      return matchQ && matchTag && matchCat;
+    });
+
+    listEl.innerHTML = filtered.map(it => cardHtml(it)).join("");
+    emptyEl.hidden = filtered.length !== 0;
+
+    filtered.forEach(it => {
+      document.getElementById(`edit_${it.id}`)?.addEventListener("click", () => openModalForEdit(it.id));
+      document.getElementById(`del_${it.id}`)?.addEventListener("click", () => deleteItem(it.id));
+    });
+
+    document.querySelectorAll(".card").forEach(c => {
+      c.classList.toggle("list", viewMode === "list");
+    });
+  }
+
+  function cardHtml(it){
+    const icon = iconByKey(it.iconKey) || iconByKey(CATEGORY_DEFAULT_ICON[it.category]) || ICONS[0];
+    const tags = (it.tags||[]).slice(0,6).map(t => `<span class="pill tag">${escapeHtml(t)}</span>`).join("");
+    const moreTags = (it.tags||[]).length > 6 ? `<span class="pill tag">+${(it.tags||[]).length - 6}</span>` : "";
+
+    return `
+      <article class="card" data-id="${escapeAttr(it.id)}">
+        <div class="cardHead">
+          <div class="symbol" aria-label="Símbolo da planta">
+            ${icon.svg}
+            <div class="badge">${escapeHtml(it.category || "—")}</div>
+          </div>
+
+          <div class="meta">
+            <div class="titleRow">
+              <div style="min-width:0">
+                <p class="plantName" title="${escapeAttr(it.name)}">${escapeHtml(it.name)}</p>
+                <p class="sci" title="${escapeAttr(it.sci||"")}">${escapeHtml(it.sci||"")}</p>
+              </div>
+              <div class="actions">
+                <button class="iconBtn" id="edit_${escapeAttr(it.id)}" title="Editar" aria-label="Editar">${ICON_EDIT()}</button>
+                <button class="iconBtn danger" id="del_${escapeAttr(it.id)}" title="Excluir" aria-label="Excluir">${ICON_TRASH()}</button>
+              </div>
+            </div>
+
+            <div class="mini">
+              ${it.category ? `<span class="pill cat">Categoria: ${escapeHtml(it.category)}</span>` : ""}
+              ${it.family ? `<span class="pill family">Família: ${escapeHtml(it.family)}</span>` : ""}
+              ${it.part ? `<span class="pill part">Parte: ${escapeHtml(it.part)}</span>` : ""}
+              ${it.habitat ? `<span class="pill">Habitat: ${escapeHtml(it.habitat)}</span>` : ""}
+              ${it.season ? `<span class="pill">Época: ${escapeHtml(it.season)}</span>` : ""}
+            </div>
+
+            <div class="mini" style="margin-top:10px">
+              ${tags}${moreTags}
+            </div>
+          </div>
+        </div>
+
+        <div class="cardBody">
+          <div class="field full">
+            <p class="label">Utilidades / indicações</p>
+            <p class="value">${escapeHtml(it.uses || "—")}</p>
+          </div>
+          <div class="field full">
+            <p class="label">Preparo / como usar</p>
+            <p class="value">${escapeHtml(it.prep || "—")}</p>
+          </div>
+          <div class="field full">
+            <p class="label">Notas</p>
+            <p class="value">${escapeHtml(it.notes || "—")}</p>
+          </div>
+          <div class="field full">
+            <p class="label">Fontes</p>
+            <p class="value">${escapeHtml(it.sources || "—")}</p>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  // ========= Modal =========
+  function openModalForNew(){
+    currentEditId = null;
+    modalTitle.textContent = "Nova planta";
+    clearForm();
+
+    // default
+    f.category.value = "Ervas";
+    selectedIconKey = CATEGORY_DEFAULT_ICON[f.category.value];
+    buildIconPicker(f.category.value, selectedIconKey);
+
+    modal.showModal();
+    f.name.focus();
+  }
+
+  function openModalForEdit(id){
+    const it = items.find(x => x.id === id);
+    if (!it) return;
+    currentEditId = id;
+    modalTitle.textContent = "Editar planta";
+    fillForm(it);
+
+    selectedIconKey = it.iconKey || CATEGORY_DEFAULT_ICON[it.category] || ICONS[0].key;
+    buildIconPicker(it.category, selectedIconKey);
+
+    modal.showModal();
+    f.name.focus();
+  }
+
+  function deleteItem(id){
+    const it = items.find(x => x.id === id);
+    const ok = confirm(`Excluir "${it?.name || "este item"}"?`);
+    if (!ok) return;
+    items = items.filter(x => x.id !== id);
+    saveItems();
+    rebuildFilters();
+    render();
+  }
+
+  function readForm(){
+    const tags = (f.tags.value || "").split(",").map(s => s.trim()).filter(Boolean);
+    const category = f.category.value;
+    const iconKey = selectedIconKey || CATEGORY_DEFAULT_ICON[category] || ICONS[0].key;
+
+    return {
+      name: f.name.value.trim(),
+      sci: f.sci.value.trim(),
+      family: f.family.value.trim(),
+      category,
+      iconKey,
+      part: f.part.value.trim(),
+      habitat: f.habitat.value.trim(),
+      season: f.season.value.trim(),
+      tags,
+      uses: f.uses.value.trim(),
+      prep: f.prep.value.trim(),
+      notes: f.notes.value.trim(),
+      sources: f.sources.value.trim(),
+    };
+  }
+
+  function fillForm(it){
+    f.name.value = it.name || "";
+    f.sci.value = it.sci || "";
+    f.family.value = it.family || "";
+    f.category.value = it.category || "Ervas";
+    f.part.value = it.part || "";
+    f.habitat.value = it.habitat || "";
+    f.season.value = it.season || "";
+    f.tags.value = (it.tags||[]).join(", ");
+    f.uses.value = it.uses || "";
+    f.prep.value = it.prep || "";
+    f.notes.value = it.notes || "";
+    f.sources.value = it.sources || "";
+  }
+
+  function clearForm(){
+    Object.values(f).forEach(el => el.value = "");
+  }
+
+  // ========= Selects / Filters =========
+  function buildCategorySelects(){
+    // modal select
+    f.category.innerHTML = CATEGORIES.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join("");
+
+    // filtro de categoria no topo
+    catFilterEl.innerHTML = `<option value="">Todas as categorias</option>` +
+      CATEGORIES.map(c => `<option value="${escapeAttr(c)}">${escapeHtml(c)}</option>`).join("");
+  }
+
+  function rebuildFilters(){
+    // tags
+    const tagSet = new Set();
+    items.forEach(it => (it.tags||[]).forEach(t => tagSet.add(String(t).trim())));
+    const tags = [...tagSet].filter(Boolean).sort((a,b)=>a.localeCompare(b,'pt-BR'));
+
+    const curTag = tagFilterEl.value;
+    tagFilterEl.innerHTML = `<option value="">Todas as tags</option>` + tags.map(t =>
+      `<option value="${escapeAttr(t)}">${escapeHtml(t)}</option>`
+    ).join("");
+    if ([...tagFilterEl.options].some(o => o.value === curTag)) tagFilterEl.value = curTag;
+
+    // categorias (já são fixas, mas mantém seleção)
+    const curCat = catFilterEl.value;
+    if (![...catFilterEl.options].some(o => o.value === curCat)) catFilterEl.value = "";
+  }
+
+  function buildIconPicker(category, activeKey){
+    const options = ICONS.filter(i => i.cat === category);
+
+    iconPicker.innerHTML = options.map(i => `
+      <div class="iconOption ${i.key===activeKey ? "selected":""}" data-key="${escapeAttr(i.key)}" role="button" tabindex="0">
+        ${i.svg}
+        <div class="txt">
+          <strong>${escapeHtml(i.name)}</strong>
+          <span>${escapeHtml(i.cat)}</span>
+        </div>
+      </div>
+    `).join("");
+
+    iconPicker.querySelectorAll(".iconOption").forEach(el => {
+      const key = el.getAttribute("data-key");
+      const pick = () => {
+        selectedIconKey = key;
+        iconPicker.querySelectorAll(".iconOption").forEach(x => x.classList.toggle("selected", x === el));
+      };
+      el.addEventListener("click", pick);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); }
+      });
+    });
+  }
+
+  // ========= Storage / View =========
+  function loadItems(){
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return [...seed];
+    try{
+      const parsed = JSON.parse(raw);
+      return Array.isArray(parsed) && parsed.length ? parsed : [...seed];
+    }catch{
+      return [...seed];
+    }
+  }
+  function saveItems(){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  }
+
+  function loadViewMode(){
+    const v = localStorage.getItem(VIEW_KEY);
+    return (v === "list" || v === "grid") ? v : "grid";
+  }
+  function saveViewMode(v){ localStorage.setItem(VIEW_KEY, v); }
+  function applyViewMode(){
+    toggleViewBtn.querySelector("span").textContent = (viewMode === "grid") ? "Grade" : "Lista";
+  }
+
+  // ========= Helpers =========
+  function iconByKey(key){ return ICONS.find(i => i.key === key); }
+
+  function escapeHtml(str){
+    return String(str ?? "")
+      .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+      .replaceAll('"',"&quot;").replaceAll("'","&#039;");
+  }
+  function escapeAttr(str){ return escapeHtml(str); }
+
+  function ICON_EDIT(){
+    return `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M12 20h9"/>
+        <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4 12.5-12.5z"/>
+      </svg>`;
+  }
+  function ICON_TRASH(){
+    return `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M3 6h18"/>
+        <path d="M8 6V4h8v2"/>
+        <path d="M19 6l-1 14H6L5 6"/>
+        <path d="M10 11v6M14 11v6"/>
+      </svg>`;
+  }
+
+  // ========= SVGs =========
+  // Estilo “linear” pra ficar consistente.
+  function svgBase(path){
+    return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${path}</svg>`;
+  }
+
+  function svgFruitTree(){
+    return svgBase(`
+      <path d="M32 54V34"/>
+      <path d="M32 34c-7 0-14 6-14 14"/>
+      <path d="M32 34c7 0 14 6 14 14"/>
+      <path d="M22 26c0-10 8-16 10-16s10 6 10 16c0 8-6 14-10 14s-10-6-10-14z"/>
+      <circle cx="26" cy="24" r="2.2"/>
+      <circle cx="38" cy="22" r="2.2"/>
+      <circle cx="34" cy="28" r="2.2"/>
+    `);
+  }
+  function svgFruit(){
+    return svgBase(`
+      <path d="M36 14c4 0 8 4 8 8"/>
+      <path d="M32 14c-2 0-4-2-4-4"/>
+      <path d="M30 10c3 1 6 1 9 0"/>
+      <path d="M18 36c0-10 6-18 14-18s14 8 14 18c0 10-8 18-14 18S18 46 18 36z"/>
+      <path d="M22 34c5 2 15 2 20 0"/>
+    `);
+  }
+  function svgLeaf(){
+    return svgBase(`
+      <path d="M14 44c22 4 36-10 36-30C30 12 14 22 14 44z"/>
+      <path d="M14 44c10-10 18-16 36-30"/>
+      <path d="M26 30c-2 4-3 8-3 12"/>
+    `);
+  }
+  function svgMortar(){
+    return svgBase(`
+      <path d="M18 30h28"/>
+      <path d="M22 30c0 14 6 22 10 22s10-8 10-22"/>
+      <path d="M18 30c0-4 4-8 8-8h12c4 0 8 4 8 8"/>
+      <path d="M40 14l10 6"/>
+      <path d="M32 14l8 4"/>
+    `);
+  }
+  function svgOrnamental(){
+    return svgBase(`
+      <path d="M32 54V30"/>
+      <path d="M22 30c0-6 5-10 10-10s10 4 10 10c0 6-5 10-10 10s-10-4-10-10z"/>
+      <path d="M22 30c-6 0-10-5-10-10 6 0 10 4 10 10z"/>
+      <path d="M42 30c6 0 10-5 10-10-6 0-10 4-10 10z"/>
+    `);
+  }
+  function svgBonsai(){
+    return svgBase(`
+      <path d="M16 46c8 0 10-6 16-6s8 6 16 6"/>
+      <path d="M32 40V22"/>
+      <path d="M24 24c0-8 6-12 8-12s8 4 8 12c0 6-4 10-8 10s-8-4-8-10z"/>
+      <path d="M22 52h20"/>
+      <path d="M18 52c0-4 4-6 6-6h16c2 0 6 2 6 6"/>
+    `);
+  }
+  function svgFlower(){
+    return svgBase(`
+      <path d="M32 54V34"/>
+      <path d="M32 34c-6 0-10-5-10-10 5 0 10 4 10 10z"/>
+      <path d="M32 34c6 0 10-5 10-10-5 0-10 4-10 10z"/>
+      <path d="M32 34c0-6-5-10-10-10 0 5 4 10 10 10z" opacity="0"/>
+      <path d="M32 34c0-6 5-10 10-10 0 5-4 10-10 10z" opacity="0"/>
+      <path d="M22 34c0-6 5-10 10-10s10 4 10 10c0 6-5 10-10 10s-10-4-10-10z"/>
+      <circle cx="32" cy="34" r="2.8"/>
+    `);
+  }
+  function svgRose(){
+    return svgBase(`
+      <path d="M32 54V34"/>
+      <path d="M26 36c-2-10 8-18 16-14 2 10-8 18-16 14z"/>
+      <path d="M26 36c0 10 16 10 16 0"/>
+      <path d="M24 28c0-6 4-10 8-10"/>
+      <path d="M40 28c0-6-4-10-8-10"/>
+      <path d="M24 44c-6 0-10-5-10-10 6 0 10 4 10 10z"/>
+      <path d="M40 44c6 0 10-5 10-10-6 0-10 4-10 10z"/>
+    `);
+  }
+  function svgCactus(){
+    return svgBase(`
+      <path d="M32 52V24"/>
+      <path d="M32 24c0-6 5-10 10-10s10 4 10 10v10"/>
+      <path d="M52 34c0 4-3 6-6 6s-6-2-6-6"/>
+      <path d="M32 30c0-6-5-10-10-10S12 24 12 30v8"/>
+      <path d="M12 38c0 4 3 6 6 6s6-2 6-6"/>
+      <path d="M24 52h16"/>
+    `);
+  }
+  function svgSeedling(){
+    return svgBase(`
+      <path d="M32 54V34"/>
+      <path d="M32 36c-10 0-16-8-16-16 8 0 16 6 16 16z"/>
+      <path d="M32 36c10 0 16-8 16-16-8 0-16 6-16 16z"/>
+      <path d="M24 54h16"/>
+    `);
+  }
+
+  // ========= primeira montagem do picker (quando abrir modal) =========
+  // (só pra não ficar vazio se o user abrir e fechar)
+  (function primePicker(){
+    buildIconPicker("Ervas", "herb_leaf");
+  })();
+</script>
+
+</body>
+</html>
